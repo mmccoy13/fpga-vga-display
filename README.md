@@ -12,7 +12,14 @@ It draws color gradients that shift every frame, with no processor or frame buff
 - **Pixel clock:** an ALTPLL turns the board's 50 MHz clock into 148.4375 MHz (50 × 95/32). Standard 1080p60 timing calls for 148.5 MHz, so the picture refreshes at about 59.98 Hz.
 - **Sync timing:** `v/video_sync_generator.v` counts 2200 × 1125 clocks per frame and produces sync, blanking and the current pixel position.
 - **Color:** `v/vga_controller.v` computes red, green and blue at 8 bits each from the pixel position and the frame number.
-- **Dithering:** the board's VGA output has only 4 bits per color. The low 4 bits of each color are compared with a small repeating pattern to decide whether to round that pixel up, which softens the banding.
+- **Dithering:** the board's VGA output has only 4 bits per color. The low 4 bits of each color are compared with a repeating 4×4 threshold to decide whether to round that pixel up, which softens the banding. XORing the low bits of the x and y positions makes the threshold, with the lowest values on one diagonal and the highest on the other, so it forms an X:
+
+  ```
+   0  8  4 12
+   8  0 12  4
+   4 12  0  8
+  12  4  8  0
+  ```
 
 ## Results
 
