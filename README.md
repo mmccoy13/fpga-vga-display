@@ -30,7 +30,7 @@ It draws color gradients that shift every frame, with no processor or frame buff
 | Logic elements | 151 of 49,760 |
 | Registers | 79 |
 
-Quartus Prime 25.1 Lite, device 10M50DAF484C7G. The VGA output pins have no I/O timing constraints.
+Quartus Prime 25.1 Lite, device 10M50DAF484C7G. Slack figures are for the internal register-to-register paths.
 
 ## Build
 
